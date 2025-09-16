@@ -1,7 +1,117 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
 [project]
-name = "python-template"
-version = "0.1.0"
-description = ""
-authors = ["Your Name <you@example.com>"]
-requires-python = ">=3.11"
+name = "turboboost-ultimate"
+version = "1.0.0"
+description = "Thư viện tối ưu hóa hiệu suất Python CỰC MẠNH - Biến Python thành ngôn ngữ nhanh nhất thế giới!"
+authors = [
+    {name = "TurboBoost Team", email = "contact@turboboost.dev"}
+]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.8"
+keywords = ["performance", "optimization", "parallel", "caching", "jit", "async", "memory", "profiling"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9", 
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: System :: Systems Administration",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Scientific/Engineering",
+]
+
 dependencies = []
+
+[project.optional-dependencies]
+# Core dependencies cho performance tối đa
+full = [
+    "numpy>=1.20.0",
+    "numba>=0.56.0",
+    "uvloop>=0.17.0;platform_system!='Windows'", 
+    "lz4>=4.0.0",
+    "psutil>=5.8.0",
+]
+
+# Lightweight version
+light = [
+    "psutil>=5.8.0",
+]
+
+# Development dependencies
+dev = [
+    "pytest>=7.0.0",
+    "pytest-benchmark>=4.0.0",
+    "black>=22.0.0",
+    "isort>=5.10.0",
+    "mypy>=0.991",
+    "pre-commit>=2.20.0",
+    "twine>=4.0.0",
+    "build>=0.8.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/turboboost-team/turboboost-ultimate"
+Documentation = "https://turboboost-ultimate.readthedocs.io/"
+Repository = "https://github.com/turboboost-team/turboboost-ultimate"
+"Bug Tracker" = "https://github.com/turboboost-team/turboboost-ultimate/issues"
+Changelog = "https://github.com/turboboost-team/turboboost-ultimate/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["turboboost*"]
+exclude = ["tests*", "docs*", "examples*"]
+
+[tool.setuptools.package-data]
+turboboost = ["py.typed"]
+
+# Development tools configuration
+[tool.black]
+line-length = 88
+target-version = ['py38']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  | dist
+  | .eggs
+  | .git
+  | .tox
+  | .venv
+  | _build
+  | buck-out
+  | build
+)/
+'''
+
+[tool.isort]
+profile = "black"
+multi_line_output = 3
+line_length = 88
+known_first_party = ["turboboost"]
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --strict-markers --disable-warnings"
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "benchmark: marks tests as benchmarks",
+]
