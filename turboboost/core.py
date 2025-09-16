@@ -199,8 +199,9 @@ class TurboJIT:
         if not HAS_NUMBA:
             return func
         
+        # Disable cache to avoid pickle errors with complex decorator chains
         return njit(
-            cache=True, 
+            cache=False, 
             fastmath=True, 
             nogil=True, 
             parallel=True
@@ -591,14 +592,19 @@ class TurboUltimate:
     
     def godmode(self, func):
         """GODMODE: Tất cả optimizations cùng lúc! 🔥"""
+        # First, compile the original function with JIT
+        if HAS_NUMBA:
+            jitted_func = TurboJIT.ultra_fast(func)
+        else:
+            jitted_func = func
+        
+        # Then apply other decorators to wrapper that calls jitted function
         @self.quantum.quantum_cache(predict_next=True)
         @self.memory.zero_copy
-        @self.parallel.hyper_parallel(use_processes=True, load_balance=True)
-        @TurboJIT.ultra_fast
         @self.profiler.ultra_profile(detailed=False)
         @functools.wraps(func)
         def ultimate_wrapper(*args, **kwargs):
-            return func(*args, **kwargs)
+            return jitted_func(*args, **kwargs)
         
         return ultimate_wrapper
     

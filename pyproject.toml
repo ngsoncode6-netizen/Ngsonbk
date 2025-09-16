@@ -30,7 +30,12 @@ classifiers = [
     "Topic :: Scientific/Engineering",
 ]
 
-dependencies = []
+dependencies = [
+    "lz4>=4.3.3",
+    "numba>=0.58.1",
+    "numpy>=1.24.4",
+    "psutil>=7.0.0",
+]
 
 [project.optional-dependencies]
 # Core dependencies cho performance tối đa
